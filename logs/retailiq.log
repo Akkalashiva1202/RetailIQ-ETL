@@ -16,3 +16,29 @@
 2026-07-14 13:25:52,487 | INFO | ETL Started
 2026-07-14 13:25:52,511 | INFO | CSV files loaded successfully.
 2026-07-14 13:25:52,922 | INFO | Audit Log Inserted Successfully
+2026-07-14 14:08:08,084 | INFO | ETL V2 Started
+2026-07-14 14:08:08,097 | INFO | Processing sales_test.csv
+2026-07-14 14:09:39,490 | INFO | ETL V2 Started
+2026-07-14 14:09:39,499 | INFO | Processing sales_aug.csv
+2026-07-14 14:09:39,502 | INFO | Processing sales_test.csv
+2026-07-14 14:14:58,773 | INFO | ETL V2 Started
+2026-07-14 14:14:58,787 | INFO | Processing sales_aug.csv
+2026-07-14 14:14:59,078 | INFO | Processing sales_june.csv
+2026-07-14 14:14:59,081 | ERROR | Missing Required Columns : ['invoice_no', 'customer_id', 'product_id', 'quantity', 'unit_price', 'discount', 'tax', 'total_amount', 'payment_mode', 'sale_date']
+2026-07-14 14:16:07,037 | INFO | ETL V2 Started
+2026-07-14 14:16:07,044 | INFO | Processing sales_june.csv
+2026-07-14 14:16:07,047 | ERROR | Missing Required Columns : ['invoice_no', 'customer_id', 'product_id', 'quantity', 'unit_price', 'discount', 'tax', 'total_amount', 'payment_mode', 'sale_date']
+2026-07-14 14:17:10,525 | INFO | ETL V2 Started
+2026-07-14 14:17:10,538 | INFO | Processing sales_aug.csv
+2026-07-14 14:17:10,936 | INFO | Processing sales_june.csv
+2026-07-14 14:17:10,940 | ERROR | Missing Required Columns : ['invoice_no', 'customer_id', 'product_id', 'quantity', 'unit_price', 'discount', 'tax', 'total_amount', 'payment_mode', 'sale_date']
+2026-07-14 14:24:12,183 | INFO | RetailIQ Version 2 Started
+2026-07-14 14:24:12,192 | INFO | Processing sales_aug.csv
+2026-07-14 14:24:12,608 | INFO | sales_aug.csv completed.
+2026-07-14 14:24:12,608 | INFO | Processing sales_invalid.csv
+2026-07-14 14:24:12,611 | ERROR | No columns to parse from file
+2026-07-14 14:24:12,779 | INFO | Processing sales_june.csv
+2026-07-14 14:24:12,782 | ERROR | Missing Required Columns : ['invoice_no', 'customer_id', 'product_id', 'quantity', 'unit_price', 'discount', 'tax', 'total_amount', 'payment_mode', 'sale_date']
+2026-07-14 14:24:12,827 | INFO | Processing sales_test.csv
+2026-07-14 14:24:13,006 | INFO | sales_test.csv completed.
+2026-07-14 14:24:13,006 | INFO | RetailIQ Version 2 Completed
