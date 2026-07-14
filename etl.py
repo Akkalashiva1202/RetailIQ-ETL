@@ -1,147 +1,121 @@
 import pandas as pd
 
-from utils.validation import (
-    check_required_columns,
-    check_null_values,
-    check_duplicate_invoice,
-    check_negative_quantity,
-    check_negative_price,
-    check_invalid_payment_mode,
-    check_future_dates,
-    check_customer_exists,
-    check_product_exists
-)
-
 from logger import logger
+
+from utils.validator_engine import validate_sales_data
+from utils.loader import load_dataframe
+from utils.audit import (
+    insert_audit_log,
+    insert_rejected_record
+)
+from utils.report_utils import save_report
 
 
 def main():
 
-    logger.info("ETL Started")
+    try:
 
-    sales_df = pd.read_csv("data/sales.csv")
-    customers_df = pd.read_csv("data/customers.csv")
-    products_df = pd.read_csv("data/products.csv")
+        logger.info("ETL Started")
 
-    logger.info("CSV files loaded successfully.")
+        sales_df = pd.read_csv("data/sales.csv")
+        customers_df = pd.read_csv("data/customers.csv")
+        products_df = pd.read_csv("data/products.csv")
 
-    required_columns = [
-        "invoice_no",
-        "customer_id",
-        "product_id",
-        "quantity",
-        "unit_price",
-        "discount",
-        "tax",
-        "total_amount",
-        "payment_mode",
-        "sale_date"
-    ]
+        logger.info("CSV files loaded successfully.")
 
-    validation_results = []
+        # ---------------------------------------
+        # Validation Engine
+        # ---------------------------------------
 
-    # -----------------------------
-    # Required Columns
-    # -----------------------------
-    status, _ = check_required_columns(
-        sales_df,
-        required_columns
-    )
-
-    validation_results.append(
-        ("Required Columns", status)
-    )
-
-    # -----------------------------
-    # Null Validation
-    # -----------------------------
-    status, _ = check_null_values(
-        sales_df,
-        required_columns
-    )
-
-    validation_results.append(
-        ("Null Validation", status)
-    )
-
-    # -----------------------------
-    # Duplicate Invoice
-    # -----------------------------
-    status, _ = check_duplicate_invoice(sales_df)
-
-    validation_results.append(
-        ("Duplicate Invoice", status)
-    )
-
-    # -----------------------------
-    # Negative Quantity
-    # -----------------------------
-    status, _ = check_negative_quantity(sales_df)
-
-    validation_results.append(
-        ("Negative Quantity", status)
-    )
-
-    # -----------------------------
-    # Negative Price
-    # -----------------------------
-    status, _ = check_negative_price(sales_df)
-
-    validation_results.append(
-        ("Negative Price", status)
-    )
-
-    # -----------------------------
-    # Payment Mode
-    # -----------------------------
-    status, _ = check_invalid_payment_mode(sales_df)
-
-    validation_results.append(
-        ("Payment Mode", status)
-    )
-
-    # -----------------------------
-    # Future Date
-    # -----------------------------
-    status, _ = check_future_dates(sales_df)
-
-    validation_results.append(
-        ("Future Date", status)
-    )
-
-    # -----------------------------
-    # Customer Validation
-    # -----------------------------
-    status, _ = check_customer_exists(
-        sales_df,
-        customers_df
-    )
-
-    validation_results.append(
-        ("Customer Validation", status)
-    )
-
-    # -----------------------------
-    # Product Validation
-    # -----------------------------
-    status, _ = check_product_exists(
-        sales_df,
-        products_df
-    )
-
-    validation_results.append(
-        ("Product Validation", status)
-    )
-
-    print("\nRetailIQ Validation Report\n")
-
-    for validation, result in validation_results:
-
-        print(
-            f"{validation:<30} {'PASSED' if result else 'FAILED'}"
+        valid_sales_df, rejected_df = validate_sales_data(
+            sales_df,
+            customers_df,
+            products_df
         )
 
-    print("\nTotal Records :", len(sales_df))
+        # ---------------------------------------
+        # Save Reports
+        # ---------------------------------------
+
+        save_report(
+            valid_sales_df,
+            "valid_sales.csv"
+        )
+
+        save_report(
+            rejected_df,
+            "rejected_records.csv"
+        )
+
+        print("\n======================================")
+        print("RetailIQ Validation Summary")
+        print("======================================")
+
+        print(f"Total Records    : {len(sales_df)}")
+        print(f"Valid Records    : {len(valid_sales_df)}")
+        print(f"Rejected Records : {len(rejected_df)}")
+
+        # ---------------------------------------
+        # Load Valid Records
+        # ---------------------------------------
+
+        if len(valid_sales_df) > 0:
+
+            load_dataframe(
+                valid_sales_df,
+                "sales"
+            )
+
+            print("✅ Valid records loaded into sales table.")
+
+        # ---------------------------------------
+        # Load Rejected Records
+        # ---------------------------------------
+
+        if len(rejected_df) > 0:
+
+            for _, row in rejected_df.iterrows():
+
+                insert_rejected_record(
+                    invoice_no=row["invoice_no"],
+                    customer_id=row["customer_id"],
+                    product_id=row["product_id"],
+                    error_type=row["error_type"],
+                    error_message=row["error_message"]
+                )
+
+            print("✅ Rejected records inserted.")
+
+        # ---------------------------------------
+        # Audit Log
+        # ---------------------------------------
+
+        insert_audit_log(
+            file_name="sales.csv",
+            total_records=len(sales_df),
+            success_records=len(valid_sales_df),
+            rejected_records=len(rejected_df),
+            status="SUCCESS"
+        )
+
+        logger.info("Audit Log Inserted Successfully")
+
+        print("\n✅ ETL Completed Successfully")
+
+    except Exception as e:
+
+        logger.error(str(e))
+
+        insert_audit_log(
+            file_name="sales.csv",
+            total_records=0,
+            success_records=0,
+            rejected_records=0,
+            status="FAILED"
+        )
+
+        print("\n❌ ETL Failed")
+        print(e)
 
 
 if __name__ == "__main__":

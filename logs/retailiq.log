@@ -5,3 +5,14 @@
 2026-07-14 11:54:19,153 | INFO | ETL Started Successfully
 2026-07-14 11:56:59,780 | INFO | ETL Started
 2026-07-14 11:56:59,800 | INFO | CSV files loaded successfully.
+2026-07-14 12:00:21,342 | INFO | ETL Started
+2026-07-14 12:00:21,389 | INFO | CSV files loaded successfully.
+2026-07-14 12:57:44,164 | INFO | ETL Started
+2026-07-14 12:57:44,188 | INFO | CSV files loaded successfully.
+2026-07-14 12:57:47,479 | INFO | Audit Log Inserted Successfully
+2026-07-14 12:59:20,921 | INFO | ETL Started
+2026-07-14 12:59:20,953 | INFO | CSV files loaded successfully.
+2026-07-14 12:59:24,383 | INFO | Audit Log Inserted Successfully
+2026-07-14 13:25:52,487 | INFO | ETL Started
+2026-07-14 13:25:52,511 | INFO | CSV files loaded successfully.
+2026-07-14 13:25:52,922 | INFO | Audit Log Inserted Successfully

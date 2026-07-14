@@ -65,23 +65,14 @@ def check_duplicate_invoice(df: pd.DataFrame):
     return True, pd.DataFrame()
 def check_negative_quantity(df: pd.DataFrame):
     """
-    Checks for invalid quantity values.
-
-    Parameters:
-        df (pd.DataFrame): Input dataframe.
-
-    Returns:
-        tuple:
-            bool -> True if all quantities are valid
-            pd.DataFrame -> Rows having invalid quantity
+    Splits records into valid and invalid based on quantity.
     """
 
-    invalid_rows = df[df["quantity"] <= 0]
+    valid_df = df[df["quantity"] > 0].copy()
 
-    if not invalid_rows.empty:
-        return False, invalid_rows
+    invalid_df = df[df["quantity"] <= 0].copy()
 
-    return True, pd.DataFrame()
+    return valid_df, invalid_df
 def check_negative_price(df: pd.DataFrame):
     """
     Checks for invalid unit prices.

@@ -177,3 +177,36 @@ sales_df.to_csv(
 )
 
 print("sales.csv generated successfully")
+# -------------------------------------
+# Inject bad data for testing
+# -------------------------------------
+
+# Duplicate Invoice
+#sales_df.loc[10, "invoice_no"] = sales_df.loc[9, "invoice_no"]
+
+# Negative Quantity
+#sales_df.loc[20, "quantity"] = -5
+
+# Negative Price
+#sales_df.loc[30, "unit_price"] = -1000
+
+# Invalid Payment Mode
+#sales_df.loc[40, "payment_mode"] = "Bitcoin"
+
+# Future Date
+#sales_df.loc[50, "sale_date"] = "2035-01-01"
+
+# Invalid Customer
+#sales_df.loc[60, "customer_id"] = 999999
+
+# Invalid Product
+#sales_df.loc[70, "product_id"] = 999999
+
+# Null Customer
+#sales_df.loc[80, "customer_id"] = None
+sales_df.to_csv(
+    "data/sales.csv",
+    index=False
+)
+
+print("sales.csv generated successfully")
