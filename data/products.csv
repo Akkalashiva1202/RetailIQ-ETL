@@ -1,0 +1,66 @@
+product_id,product_name,category,brand,unit_price,stock_quantity
+1,Laptop,Electronics,Tata,17130,414
+2,Mouse,Electronics,Lenovo,12773,329
+3,Keyboard,Electronics,Amul,14284,261
+4,Monitor,Electronics,Adidas,14507,309
+5,Printer,Electronics,Puma,9027,422
+6,Tablet,Electronics,Prestige,16788,422
+7,Speaker,Electronics,Sony,233,412
+8,Headphones,Electronics,Sony,49536,419
+9,SSD,Electronics,Samsung,26210,94
+10,Router,Electronics,Adidas,28353,343
+11,Webcam,Electronics,LG,32715,432
+12,Projector,Electronics,Tata,41692,208
+13,Power Bank,Electronics,Philips,27151,371
+14,Smart Watch,Electronics,Nike,27090,163
+15,Mobile Phone,Electronics,Boat,21143,127
+16,Office Chair,Furniture,HP,11849,158
+17,Study Table,Furniture,Boat,29547,213
+18,Sofa,Furniture,Lenovo,30113,334
+19,Dining Table,Furniture,Tata,11229,76
+20,Bookshelf,Furniture,Adidas,37161,239
+21,Wardrobe,Furniture,Philips,46179,404
+22,TV Unit,Furniture,Tata,8472,178
+23,Bed,Furniture,HP,24804,68
+24,Coffee Table,Furniture,Amul,31503,471
+25,Stool,Furniture,Tata,9841,313
+26,Shirt,Fashion,HP,15664,265
+27,T-Shirt,Fashion,HP,35268,414
+28,Jeans,Fashion,Prestige,44611,205
+29,Jacket,Fashion,Amul,46958,185
+30,Shoes,Fashion,Lenovo,31231,228
+31,Sneakers,Fashion,Dell,10069,348
+32,Kurta,Fashion,Sony,29732,345
+33,Saree,Fashion,Nike,6221,118
+34,Handbag,Fashion,Amul,11395,54
+35,Wallet,Fashion,Amul,47422,145
+36,Mixer,Home,Tata,6829,449
+37,Cooker,Home,LG,39471,500
+38,Fan,Home,Philips,40574,233
+39,Iron Box,Home,Adidas,23959,452
+40,Vacuum Cleaner,Home,Lenovo,32069,361
+41,Water Bottle,Home,Adidas,35708,171
+42,Storage Box,Home,HP,1504,203
+43,Curtains,Home,Dell,22144,21
+44,Clock,Home,Philips,15900,328
+45,Lamp,Home,Dell,37378,320
+46,Cricket Bat,Sports,Prestige,19983,87
+47,Football,Sports,Godrej,42747,48
+48,Basketball,Sports,Sony,24034,188
+49,Tennis Racket,Sports,Sony,8428,319
+50,Gym Gloves,Sports,Puma,16154,210
+51,Yoga Mat,Sports,Samsung,29138,80
+52,Dumbbell,Sports,Amul,35229,58
+53,Helmet,Sports,Prestige,30406,267
+54,Skipping Rope,Sports,Amul,20949,152
+55,Badminton Set,Sports,Tata,11637,489
+56,Rice,Grocery,LG,44070,216
+57,Wheat Flour,Grocery,LG,18074,221
+58,Sugar,Grocery,Dell,29739,171
+59,Cooking Oil,Grocery,Tata,19231,128
+60,Tea Powder,Grocery,HP,44277,128
+61,Coffee,Grocery,HP,539,219
+62,Salt,Grocery,Amul,38729,203
+63,Biscuits,Grocery,Amul,16742,464
+64,Milk Powder,Grocery,Dell,1796,83
+65,Corn Flakes,Grocery,Tata,24611,209
